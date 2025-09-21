@@ -1,0 +1,60 @@
+/* Custom Button Style */
+.btn-custom-light {
+    background-color: #e9ecef;
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.btn-custom-light:hover {
+    background-color: #d1d5db;
+    color: #000;
+}
+
+/* Dark Modal Styling */
+.modal-content {
+    background-color: #1e1e1e; /* Dark background for the modal */
+    color: #f8f9fa;
+    border-radius: 15px;
+    border: 1px solid #444;
+}
+
+.modal-header {
+    border-bottom: 1px solid #444; /* Darker border for the header */
+}
+
+/* Form Styling within the Dark Modal */
+.modal-body .form-label {
+    color: #ced4da;
+    font-weight: 500;
+}
+
+.modal-body .form-control {
+    background-color: #2a2a2a;
+    border: 1px solid #555;
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+.modal-body .form-control:focus {
+    background-color: #2a2a2a;
+    color: #fff;
+    border-color: #fff; /* Highlight border on focus */
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.15);
+}
+
+/* Change placeholder text color for dark inputs */
+.modal-body .form-control::placeholder {
+    color: #888;
+}
+
+/* Placeholder for where the product list will go */
+.product-list-placeholder {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 2px dashed #444;
+    color: #888;
+}
