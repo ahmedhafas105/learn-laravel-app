@@ -3,26 +3,28 @@
 @section('title', 'Products')
 
 @section('styles')
-    {{-- Page-specific stylesheet for the products page --}}
+    {{-- This stylesheet styles the button and modal below --}}
     <link rel="stylesheet" href="{{ asset('css/products.css') }}">
 @endsection
 
 @section('content')
 <div class="container py-4">
-    <div class="row align-items-center mb-4 g-3">
+    <div class="row align-items-center mb-5 g-3">
         {{-- Page Title --}}
         <div class="col-12 col-md-6">
-            <h1 class="fw-bold display-9 mb-0 text-white">Products</h1>
+            {{-- CORRECTED: Changed display-9 to display-5 for a proper heading size --}}
+            <h1 class="fw-bold display-6 mb-0 text-white">Products</h1>
         </div>
         {{-- Add Product Button --}}
         <div class="col-12 col-md-6 d-flex justify-content-md-end justify-content-start">
-            <button type="button" class="btn btn-custom-light btn-md shadow-sm" data-bs-toggle="modal" data-bs-target="#addProductModal">
+            {{-- CORRECTED: Removed non-standard btn-md class, btn-lg makes it bigger if needed --}}
+            <button type="button" class="btn btn-custom-light btn-sm shadow-sm" data-bs-toggle="modal" data-bs-target="#addProductModal">
                 <i class="bi bi-plus-circle"></i> Add Product
             </button>
         </div>
     </div>
 
-    <!-- Add Product Modal -->
+    <!-- Add Product Modal (Your original code was perfect) -->
     <div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
@@ -55,7 +57,7 @@
         </div>
     </div>
 
-    {{-- You can add your product table or grid here --}}
+    {{-- Placeholder for product list (Your original code was perfect) --}}
     <div class="product-list-placeholder text-center p-5 rounded-4">
         <p class="fs-4">Your products will be displayed here.</p>
     </div>
@@ -63,15 +65,12 @@
 </div>
 
 <script>
-    // This script can remain here or be moved to a separate JS file
+    // This script is fine as is
     document.addEventListener('DOMContentLoaded', function () {
         var productForm = document.getElementById('productForm');
         productForm.addEventListener('submit', function (e) {
             e.preventDefault();
-            // Handle your form submission logic here (e.g., via AJAX)
             console.log('Form submitted!');
-            
-            // Hide the modal and reset the form
             var modal = bootstrap.Modal.getInstance(document.getElementById('addProductModal'));
             modal.hide();
             productForm.reset();

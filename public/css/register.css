@@ -20,12 +20,12 @@
         /* 3. Left Side (Image Panel) */
         .left-pane {
             flex: 1; /* Take up remaining space */
-            
+
             /* IMPORTANT: Replace with the path to your image */
             /* background-image: url('../images/signup_img.png'); */
             background-size: cover;
             background-position: center;
-            
+
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -59,7 +59,7 @@
             padding-bottom: 6px;
             border-bottom: 2px solid transparent;
         }
-        
+
         .main-nav a.active,
         .main-nav a:hover {
             color: #fff;
@@ -70,6 +70,7 @@
         .welcome-text h1 {
             font-size: 4rem;
             font-weight: 700;
+            translate: 0 400px;
         }
 
         /* 6. Right Side (Form Panel) */
@@ -80,7 +81,7 @@
             height: max-content;
             background-color: white;
             border-radius: 40px;
-            
+
             display: flex;
             align-items: center;
             justify-content: center;
@@ -99,7 +100,7 @@
             margin-bottom: 2.5rem;
             /* padding-top: 15px; */
         }
-        
+
         /* 7. Form Fields Styling */
         .form-group {
             margin-bottom: 1.5rem;
@@ -134,11 +135,11 @@
             position: relative;
             flex: 1;
         }
-        
+
         .password-field .form-control {
              padding-right: 3rem; /* Make space for the eye icon */
         }
-        
+
         .password-field .bi {
             position: absolute;
             top: 50%;
@@ -158,16 +159,16 @@
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-          
+
             /* line-height: 55px; */
             text-decoration: none;
         }
-        
+
         .btn-dark {
             background-color: #000;
             color: #fff;
         }
-        
+
         .btn-light {
             background-color: #ffffff;
             color: #000;

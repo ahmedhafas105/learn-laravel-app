@@ -10,15 +10,6 @@
 <div class="split-screen-container">
         <!-- LEFT PANE: Image, Nav, and Welcome Message -->
         <div class="left-pane">
-            <nav class="main-nav">
-                <div class="logo">Borcelle.</div>
-                <ul>
-                    <li><a href="#">HOME</a></li>
-                    <li><a href="#">ABOUT US</a></li>
-                    <li><a href="#">CONTACT</a></li>
-                    <li><a href="#" class="active">SIGN UP</a></li>
-                </ul>
-            </nav>
 
             <div class="welcome-text">
                 <h1>Welcome!</h1>
@@ -56,8 +47,8 @@
                     <button type="submit" class="btn btn-dark py-3 px-4">Create Account</button>
                     
                     <div class="or-separator"><span>Or</span></div>
-                    
-                    <a href="#" class="btn btn-light py-3 px-4">Log in</a>
+
+                    <a href="{{ route('user.login') }}" class="btn btn-light py-3 px-4">Log in</a>
                 </form>
             </div>
         </div>
