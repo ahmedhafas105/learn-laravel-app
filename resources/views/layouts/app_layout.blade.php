@@ -41,10 +41,40 @@
                         <li class="nav-item">
                             <a class="nav-link" href="#">CONTACT</a>
                         </li>
-                        <li class="nav-item">
+                        @guest
+                            <li class="nav-item">
                                 <a class="nav-link @if(request()->routeIs('user.login')) active @endif" href="{{ route('user.login') }}">LOG IN</a>
-                            </a>
-                        </li>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link @if(request()->routeIs('user.register')) active @endif" href="{{ route('user.register') }}">SIGN UP</a>
+                            </li>
+                        @endguest
+
+                        @auth
+                            <li class="nav-item">
+                                <a class="nav-link dropdown-toggle" href="" id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle fs-6"></i>
+                                </a>
+
+                                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="navbarDropdown">
+                                    <li>
+                                        <h6 class="dropdown-header">
+                                            {{ Auth::user()->name }}
+                                        </h6>
+                                        <h5 class="dropdown-header">
+                                            {{ Auth::user()->email }}
+                                        </h5>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form method="POST" action="{{ route('user.logout') }}">
+                                            @csrf
+                                            <button type="submit" class="dropdown-item">Logout</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        @endauth
                     </ul>
                 </div>
             </div>

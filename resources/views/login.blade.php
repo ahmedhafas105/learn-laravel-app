@@ -20,25 +20,29 @@
         <div class="right-pane">
             <div class="signup-form-wrapper">
                 <h2>Log In</h2>
-                <form>                    
+                @include('components.alert')
+                <form method="POST" action="{{ route('user.login.post') }}">
+                    @csrf
                     <div class="form-group">
                         <label class="form-label" for="email">Email Address</label>
-                        <input type="email" id="email" class="form-control" placeholder="hello@reallygreatsite.com">
+                        <input type="email" id="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" placeholder="hello@email.com">
+                        @error('email') <span class="text-danger mt-1" style="font-size: 0.9em;">{{ $message }}</span> @enderror
                     </div>
 
                     <div class="password-row">
                         <div class="password-field">
                             <label class="form-label" for="password">Password</label>
-                            <input type="password" id="password" class="form-control" placeholder="Password">
-                            <i class="bi bi-eye-slash"></i>
+                            <input type="password" id="password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="Password">
+                            @error('password') <span class="text-danger mt-1" style="font-size: 0.9em;">{{ $message }}</span> @enderror
                         </div>
-                    </div> 
+                    </div>
                     <button type="submit" class="btn btn-dark py-3 px-4">Submit</button>
-                    
+                </form>
+                
                     <div class="or-separator"><span>Or</span></div>
 
                     <a href="{{ route('user.register') }}" class="btn btn-light py-3 px-4">Sign Up</a>
-                </form>
+
             </div>
         </div>
     </div>

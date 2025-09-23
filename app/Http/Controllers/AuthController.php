@@ -44,6 +44,18 @@ class AuthController extends Controller
             'password' => 'required'
         ]);
 
-        if (Auth::attempt())
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            return redirect()->route('home')->with('success', 'You have logged in successfully!');
+        }
+
+        return back()->withErrors(['email' => 'The provided credentials do not match our records.'])->onlyInput('email');
+    }
+
+    public function logout(Request $request) {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('user.login')->with('warning', 'You have logged out successfully!');
     }
 }
