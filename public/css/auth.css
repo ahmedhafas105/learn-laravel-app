@@ -1,0 +1,143 @@
+/*
+ * Updated Authentication Styles
+ * Key changes:
+ * 1. Body now has vertical padding to prevent content from touching the screen edges.
+ * 2. Removed a problematic media query that forced the form container to be 100% of the viewport height.
+ * 3. Replaced the "Or" separator and secondary button with a cleaner text link.
+*/
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #000;
+    background-image: url('../images/auth_img_2.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem 0;
+    box-sizing: border-box;
+}
+
+/* The White Form Container */
+.auth-container {
+    width: 90%;
+    max-width: 480px;
+    background-color: white;
+    color: #000;
+    padding: 2.5rem 2rem;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Content Styling */
+.auth-form-wrapper h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #000;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    height: 55px;
+    background-color: #f3f4f6;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    padding: 0 1.5rem;
+    font-size: 1rem;
+    color: #374151;
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #333;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 1rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-dark { background-color: #000; color: #fff; }
+.btn-dark:hover { background-color: #333; }
+
+/* New Style for the Login/Signup switch link */
+.auth-switch-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    color: #6b7280; /* A slightly muted text color */
+}
+
+.auth-switch-link a {
+    color: #000;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+.auth-switch-link a:hover {
+    color: #333;
+    text-decoration: underline;
+}
+
+/* --- VALIDATION STYLES --- */
+/* Add a red border and a subtle red background to invalid fields */
+.form-control.is-invalid {
+    border-color: #dc3545; /* Bootstrap's danger color */
+    background-color: #f8d7da; /* A light red background */
+}
+
+/* Style for the error message text below the input */
+.text-danger {
+    color: #dc3545;
+    display: block; /* Ensures it takes its own line */
+    margin-top: 0.25rem;
+}
+
+/* Optional: For very small screen heights, you can reduce padding further */
+@media (max-height: 750px) {
+    .auth-container {
+        padding: 1.5rem;
+    }
+    .auth-form-wrapper h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+}
